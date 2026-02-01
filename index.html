@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>La Ursu Market | Magazin alimentar de cartier</title>
+    <meta name="description" content="La Ursu Market – magazin alimentar de cartier. Produse proaspete zilnic, oferte săptămânale și prețuri corecte.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        :root {
+            --primary: #5a2e0f;
+            --secondary: #a35a1f;
+            --accent: #ffcc00;
+            --bg-light: #fffaf3;
+            --bg-section: #fff1da;
+            --text-dark: #2a1a10;
+            --text-muted: #6b4c2f;
+            --radius: 22px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", system-ui, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            font-size: 32px;
+            margin-right: 10px;
+        }
+
+        nav a {
+            margin-left: 28px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 15px;
+            position: relative;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0%;
+            height: 3px;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(90,46,15,0.85), rgba(163,90,31,0.85)),
+                        url('https://images.pexels.com/photos/264547/pexels-photo-264547.jpeg') center/cover no-repeat;
+            color: white;
+            padding: 130px 20px;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            line-height: 1.1;
+            margin-bottom: 22px;
+        }
+
+        .hero p {
+            font-size: 21px;
+            color: #fff2e2;
+            margin-bottom: 38px;
+        }
+
+        .hero-buttons a {
+            display: inline-block;
+            margin-right: 18px;
+            padding: 15px 36px;
+            border-radius: 40px;
+            font-size: 17px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: #ffe066;
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 45px;
+        }
+
+        .stat-box {
+            background: rgba(255,255,255,0.15);
+            border-radius: 18px;
+            padding: 22px 20px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        .stat-box strong {
+            font-size: 28px;
+            display: block;
+        }
+
+        .stat-box span {
+            font-size: 14px;
+            color: #fff3e3;
+        }
+
+        .hero-card {
+            background: white;
+            border-radius: 26px;
+            padding: 38px 34px;
+            box-shadow: 0 22px 70px rgba(0,0,0,0.18);
+            color: var(--text-dark);
+        }
+
+        .hero-card h3 {
+            font-size: 26px;
+            margin-bottom: 12px;
+        }
+
+        .hero-card p {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .hero-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .hero-card li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .hero-card li::before {
+            content: "✔";
+            color: var(--secondary);
+            margin-right: 12px;
+            font-weight: bold;
+        }
+
+        .section {
+            padding: 110px 20px;
+        }
+
+        .section.alt {
+            background-color: var(--bg-section);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 65px;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            font-size: 18px;
+            color: var(--text-muted);
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 36px;
+        }
+
+        .offer-card {
+            background: white;
+            border-radius: 26px;
+            box-shadow: 0 14px 45px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: all 0.35s ease;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 65px rgba(0,0,0,0.14);
+        }
+
+        .offer-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .offer-content {
+            padding: 26px 24px 30px;
+        }
+
+        .offer-content h3 {
+            font-size: 21px;
+            margin-bottom: 6px;
+        }
+
+        .offer-content p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .price {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .price strong {
+            font-size: 24px;
+            color: #c0392b;
+        }
+
+        .price span {
+            font-size: 14px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 36px;
+        }
+
+        .why-box {
+            background: white;
+            border-radius: 24px;
+            padding: 36px 30px;
+            box-shadow: 0 12px 38px rgba(0,0,0,0.09);
+            transition: all 0.3s ease;
+        }
+
+        .why-box:hover {
+            transform: translateY(-6px);
+        }
+
+        .why-box h4 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .why-box p {
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        .cta {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 110px 20px;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 44px;
+            margin-bottom: 16px;
+        }
+
+        .cta p {
+            font-size: 19px;
+            margin-bottom: 34px;
+            color: #fff1dd;
+        }
+
+        .cta a {
+            background-color: var(--accent);
+            color: var(--primary);
+            padding: 17px 42px;
+            border-radius: 40px;
+            font-size: 18px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .cta a:hover {
+            background-color: #ffe066;
+            transform: translateY(-3px);
+        }
+
+        footer {
+            background-color: #2a160c;
+            color: #cdb8a0;
+            padding: 60px 20px;
+            font-size: 14px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-container h4 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .footer-container p,
+        .footer-container a {
+            color: #cdb8a0;
+            font-size: 14px;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            border-top: 1px solid #3b2316;
+            padding-top: 20px;
+            font-size: 13px;
+            color: #b59c84;
+        }
+
+        @media (max-width: 900px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-buttons a {
+                margin-bottom: 15px;
+            }
+
+            .hero-card {
+                margin-top: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <span>🐻</span> La Ursu Market
+    </div>
+    <nav>
+        <a href="#">Acasă</a>
+        <a href="#">Produse</a>
+        <a href="#">Oferte</a>
+        <a href="#">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-container">
+        <div>
+            <h1>Magazinul tău de cartier, serios și de încredere.</h1>
+            <p>La Ursu Market îți oferă zilnic produse proaspete, prețuri corecte și o experiență de cumpărături rapidă și plăcută — chiar aproape de tine.</p>
+
+            <div class="hero-buttons">
+                <a href="#oferte" class="btn-primary">Vezi ofertele săptămânii</a>
+                <a href="#contact" class="btn-secondary">Contactează-ne</a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-box">
+                    <strong>1000+</strong>
+                    <span>Produse disponibile</span>
+                </div>
+                <div class="stat-box">
+                    <strong>7 zile</strong>
+                    <span>Deschis săptămânal</span>
+                </div>
+                <div class="stat-box">
+                    <strong>0 km</strong>
+                    <span>Aproape de tine</span>
+                </div>
+                <div class="stat-box">
+                    <strong>100%</strong>
+                    <span>Clienți mulțumiți</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <h3>De ce să alegi La Ursu Market?</h3>
+            <p>Pentru că punem calitatea, respectul și seriozitatea pe primul loc.</p>
+            <ul>
+                <li>Produse alimentare proaspete zilnic</li>
+                <li>Prețuri corecte și promoții reale</li>
+                <li>Personal amabil și rapid</li>
+                <li>Magazin curat și bine organizat</li>
+                <li>Experiență plăcută la fiecare vizită</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="section alt" id="oferte">
+    <div class="container">
+        <div class="section-title">
+            <h2>🔥 Ofertele săptămânii</h2>
+            <p>Prețuri mici, calitate mare — disponibile doar o perioadă limitată.</p>
+        </div>
+
+        <div class="offers-grid">
+            <div class="offer-card">
+                <img src="https://images.pexels.com/photos/2434/bread-food-healthy-breakfast.jpg" alt="Pâine proaspătă">
+                <div class="offer-content">
+                    <h3>Pâine proaspătă</h3>
+                    <p>Coaptă zilnic, gustoasă și pufoasă.</p>
+                    <div class="price">
+                        <strong>2,50 lei</strong>
+                        <span>3,20 lei</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="offer-card">
+                <img src="https://images.pexels.com/photos/248412/pexels-photo-248412.jpeg" alt="Lactate">
+                <div class="offer-content">
+                    <h3>Lactate (lapte, iaurt, brânză)</h3>
+                    <p>Proaspete, de la producători de încredere.</p>
+                    <div class="price">
+                        <strong>De la 4,90 lei</strong>
+                        <span>6,50 lei</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="offer-card">
+                <img src="https://images.pexels.com/photos/327090/pexels-photo-327090.jpeg" alt="Apă minerală">
+                <div class="offer-content">
+                    <h3>Apă minerală 2L</h3>
+                    <p>Naturală, rece, perfectă pentru hidratare.</p>
+                    <div class="price">
+                        <strong>3,00 lei</strong>
+                        <span>4,00 lei</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="offer-card">
+                <img src="https://images.pexels.com/photos/4239013/pexels-photo-4239013.jpeg" alt="Detergent rufe">
+                <div class="offer-content">
+                    <h3>Detergent rufe</h3>
+                    <p>Putere mare de curățare pentru toată familia.</p>
+                    <div class="price">
+                        <strong>29,90 lei</strong>
+                        <span>39,90 lei</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-title">
+            <h2>De ce clienții ne aleg</h2>
+            <p>Pentru că livrăm calitate, seriozitate și prețuri corecte.</p>
+        </div>
+
+        <div class="why-us-grid">
+            <div class="why-box">
+                <h4>🛒 Produse proaspete zilnic</h4>
+                <p>Ne aprovizionăm constant pentru ca tu să găsești mereu produse bune.</p>
+            </div>
+
+            <div class="why-box">
+                <h4>💰 Prețuri corecte</h4>
+                <p>Oferim cele mai bune prețuri din zonă fără compromisuri.</p>
+            </div>
+
+            <div class="why-box">
+                <h4>🤝 Servicii rapide și prietenoase</h4>
+                <p>Fiecare client contează și este tratat cu respect.</p>
+            </div>
+
+            <div class="why-box">
+                <h4>📍 Aproape de tine</h4>
+                <p>Suntem magazinul tău de cartier, mereu la îndemână.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta" id="contact">
+    <h2>Te așteptăm în magazin!</h2>
+    <p>Vino să descoperi ofertele noastre și produsele de calitate.</p>
+    <a href="tel:0775216676">Sună-ne acum</a>
+</section>
+
+<footer>
+    <div class="footer-container">
+        <div>
+            <h4>La Ursu Market</h4>
+            <p>Magazin alimentar de cartier — seriozitate, calitate, încredere.</p>
+        </div>
+
+        <div>
+            <h4>Program</h4>
+            <p>Luni – Duminică</p>
+            <p>07:00 – 22:00</p>
+        </div>
+
+        <div>
+            <h4>Contact</h4>
+            <p>📞 0775 216 676</p>
+            <p>📍 Jud. Teleorman, Com. Troianul, Str. Viitorului, Nr. 92, cod poștal 147415</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 La Ursu Market • Toate drepturile rezervate
+    </div>
+</footer>
+
+</body>
+</html>
